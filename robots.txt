@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: todaytrendings.com
+Sitemap: https://todaytrendings.com/sitemap.xml

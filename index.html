@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="pageDescription" content="todaytrendings covers celebrity, games, and sports stories with a clean homepage and easy story browsing.">
+    <meta name="keywords" id="pageKeywords" content="todaytrendings, trending news, celebrity news, gaming news, sports updates, latest headlines, featured stories">
+    <meta name="author" content="todaytrendings">
+    <meta name="robots" id="robotsMeta" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#da4a1d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="todaytrendings">
+    <meta property="og:title" id="ogTitle" content="todaytrendings | Latest celebrity and games stories">
+    <meta property="og:description" id="ogDescription" content="Browse featured stories, search the archive, and read the latest updates in one clean feed.">
+    <meta property="og:image" id="ogImage" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&amp;h=630&amp;fit=crop">
+    <meta property="og:url" id="ogUrl" content="https://todaytrendings.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twitterTitle" content="todaytrendings | Latest celebrity and games stories">
+    <meta name="twitter:description" id="twitterDescription" content="Browse featured stories, search the archive, and read the latest updates in one clean feed.">
+    <meta name="twitter:image" id="twitterImage" content="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&amp;h=630&amp;fit=crop">
+    <link rel="canonical" id="canonicalUrl" href="https://todaytrendings.com/">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="preload" as="image" href="logo-192.png">
+    <title>todaytrendings | Latest celebrity and games stories</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json" id="homeStructuredData">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "todaytrendings",
+                "url": "https://todaytrendings.com",
+                "email": "hello@todaytrendings.com",
+                "logo": "https://todaytrendings.com/logo-192.png"
+            },
+            {
+                "@type": "WebSite",
+                "name": "todaytrendings",
+                "url": "https://todaytrendings.com"
+            },
+            {
+                "@type": "CollectionPage",
+                "name": "todaytrendings Homepage",
+                "url": "https://todaytrendings.com/"
+            }
+        ]
+    }
+    </script>
+</head>
+<body class="home-page">
+    <header class="site-header">
+        <div class="container header-bar">
+            <a class="brand" href="index.html" aria-label="todaytrendings home">
+                <span class="brand-mark">
+                    <img src="logo-192.png" alt="todaytrendings logo" class="brand-logo" width="192" height="192" decoding="async">
+                </span>
+                <span class="brand-copy">
+                    <strong>todaytrendings</strong>
+                    <small>Latest celebrity and games stories</small>
+                </span>
+            </a>
+
+            <nav class="header-nav" aria-label="Primary">
+                <a href="#featuredSection" class="nav-link">Featured</a>
+                <a href="index.html?category=celebrity#storiesSection" class="nav-link">Celebrity</a>
+                <a href="index.html?category=games#storiesSection" class="nav-link">Games</a>
+            </nav>
+
+            <form class="header-search" id="searchForm" role="search">
+                <label class="sr-only" for="searchInput">Search stories</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    name="q"
+                    placeholder="Search stories, keywords, topics..."
+                    autocomplete="off"
+                >
+                <button type="button" class="icon-btn" id="clearSearchBtn" aria-label="Clear search" hidden>Clear</button>
+            </form>
+        </div>
+
+        <div class="news-flash">
+            <div class="container news-flash-inner">
+                <span class="flash-label">Live desk</span>
+                <p id="breakingText" class="flash-copy">Loading top headlines...</p>
+                <span id="lastUpdated" class="flash-time">Updated today</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero-section" id="featuredSection">
+            <div class="container hero-grid">
+                <article id="featuredArticle" class="lead-card" aria-live="polite">
+                    <div class="loading-state">Loading featured story...</div>
+                </article>
+
+                <aside class="hero-side">
+                    <section class="pulse-card">
+                        <p class="eyebrow">News snapshot</p>
+                        <h2>todaytrendings keeps the latest stories easy to scan.</h2>
+                        <p class="support-copy">
+                            Featured coverage stays visible first, filters stay easy to use, and the latest updates stay easy to browse.
+                        </p>
+
+                        <div class="pulse-stats">
+                            <div class="stat-card">
+                                <span class="stat-value" id="articleCount">0</span>
+                                <span class="stat-label">stories tracked</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="categoryCount">0</span>
+                                <span class="stat-label">live categories</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-value" id="latestDate">--</span>
+                                <span class="stat-label">latest update</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="side-list-card">
+                        <div class="section-head compact">
+                            <div>
+                                <p class="eyebrow">Quick picks</p>
+                                <h3>Top stories</h3>
+                            </div>
+                            <a href="#storiesSection" class="inline-link">Open feed</a>
+                        </div>
+                        <ul id="topStoriesList" class="story-list">
+                            <li class="loading-state">Loading top stories...</li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <section class="feed-layout" id="storiesSection">
+            <div class="container content-layout">
+                <div class="content-main">
+                    <section class="controls-section">
+                        <div class="controls-shell">
+                            <div class="feed-header">
+                                <div>
+                                    <p class="eyebrow">Browse the archive</p>
+                                    <h2 class="section-title">Find the latest celebrity and games stories without breaking the page flow.</h2>
+                                </div>
+                            </div>
+
+                            <div class="filters-wrap">
+                                <div class="category-filter" role="tablist" aria-label="Filter stories by category">
+                                    <button class="category-btn active" data-category="all" type="button">All stories</button>
+                                    <button class="category-btn" data-category="celebrity" type="button">Celebrity</button>
+                                    <button class="category-btn" data-category="games" type="button">Games and sports</button>
+                                </div>
+                                <p id="resultsSummary" class="results-summary" aria-live="polite">Showing the full todaytrendings feed.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="stories-section">
+                        <div class="section-head">
+                            <div>
+                                <p class="eyebrow">Latest feed</p>
+                                <h2 class="section-title section-title-small">Fresh stories from todaytrendings</h2>
+                            </div>
+                        </div>
+
+                        <div id="newsContainer" class="articles-container">
+                            <div class="loading-state">Loading stories...</div>
+                        </div>
+
+                        <div id="emptyState" class="empty-state is-hidden">
+                            <p class="eyebrow">No match</p>
+                            <h3>No stories found for this filter.</h3>
+                            <p>Try another keyword, remove the search, or switch back to all stories.</p>
+                        </div>
+
+                        <div class="load-more-container">
+                            <button id="loadMoreBtn" class="load-more-btn" type="button">Load more stories</button>
+                        </div>
+                    </section>
+
+                </div>
+
+                <aside class="ad-rail" aria-label="Advertising space">
+                    <section class="ad-card">
+                        <p class="ad-label">Advertisement</p>
+                        <div class="ad-slot ad-slot-rectangle" data-ad-slot="sidebar-top" data-ad-format="rectangle">
+                            <div class="ad-slot-shell">
+                                <span>Ad space</span>
+                                <small>300 x 250</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="ad-card">
+                        <p class="ad-label">Advertisement</p>
+                        <div class="ad-slot ad-slot-tall" data-ad-slot="sidebar-bottom" data-ad-format="half-page">
+                            <div class="ad-slot-shell">
+                                <span>Ad space</span>
+                                <small>300 x 600</small>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <section class="footer-panel footer-brand-panel">
+                <div class="footer-brand-lockup">
+                    <span class="footer-brand-icon">
+                        <img src="logo-192.png" alt="todaytrendings logo" class="footer-logo" width="192" height="192" decoding="async">
+                    </span>
+                    <p class="footer-title">todaytrendings</p>
+                </div>
+                <p class="footer-copy">
+                    todaytrendings brings together celebrity, games, and sports stories in one clean daily feed.
+                </p>
+            </section>
+
+            <section class="footer-panel">
+                <h3>Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="#featuredSection">Featured story</a></li>
+                    <li><a href="index.html?category=celebrity#storiesSection">Celebrity feed</a></li>
+                    <li><a href="index.html?category=games#storiesSection">Games and sports</a></li>
+                    <li><a href="#storiesSection">Latest feed</a></li>
+                </ul>
+            </section>
+
+            <section class="footer-panel">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:hello@todaytrendings.com">hello@todaytrendings.com</a></li>
+                    <li><a href="index.html">Homepage</a></li>
+                    <li><a href="#featuredSection">Top story</a></li>
+                    <li><a href="#storiesSection">Browse archive</a></li>
+                </ul>
+            </section>
+
+            <section class="footer-panel">
+                <h3>About</h3>
+                <p class="footer-copy">A clean news-style layout for browsing featured stories and the latest updates.</p>
+                <a href="mailto:hello@todaytrendings.com" class="inline-link">hello@todaytrendings.com</a>
+            </section>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>Copyright 2026 todaytrendings. All rights reserved.</p>
+            <a href="#featuredSection" class="inline-link">Back to top</a>
+        </div>
+    </footer>
+
+    <script src="news-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
