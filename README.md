@@ -1,259 +1,172 @@
-<!-- Advanced SEO & Performance Guide -->
+# todaytrendings
 
-# 📰 Trending News Blog - सेटअप गाइड
+todaytrendings is a lightweight, SEO-friendly news-style website focused on celebrity, games, and sports stories. It uses plain HTML, CSS, and JavaScript, so it is easy to edit, fast to deploy, and simple to maintain without a framework.
 
-## 🚀 परियोजना का अवलोकन
+## Highlights
 
-यह एक **हल्का, तेज़ और SEO-अनुकूलित** समाचार ब्लॉग साइट है जो बिना किसी भारी framework के शुद्ध HTML, CSS और JavaScript से बनी है।
+- Responsive homepage and article pages for mobile, tablet, laptop, and desktop
+- Clean brand setup with `logo.png`, `favicon.png`, and optimized web copies
+- Simple content workflow powered by `news-data.js`
+- SEO support with canonical tags, Open Graph, Twitter cards, JSON-LD, `robots.txt`, and `sitemap.xml`
+- Ad-ready sidebar placements on homepage and article pages
+- No build step required
 
-### मुख्य विशेषताएं:
-✅ **पूरी तरह से SEO अनुकूलित** - Google indexing के लिए तैयार  
-✅ **Lightweight & Fast** - 50KB से कम कुल साइज़  
-✅ **Responsive Design** - सभी डिवाइसों पर परफेक्ट  
-✅ **Image Animations** - चिकना और प्रभावशाली एनिमेशन  
-✅ **Hidden Keywords** - डेटा attribute में छिपे हुए keywords  
-✅ **Lazy Loading** - तेज़ पेज लोडिंग  
-✅ **Structured Data** - Schema.org JSON-LD  
+## Project Structure
 
----
-
-## 📁 फ़ाइल संरचना
-
-```
-trending/
-├── index.html          # मुख्य HTML फ़ाइल (SEO optimized)
-├── styles.css          # सभी स्टाइलिंग और एनिमेशन
-├── script.js           # मुख्य JavaScript functionality
-├── news-data.js        # समाचार डेटा (आसानी से संपादन योग्य)
-├── README.md           # यह फ़ाइल
-└── favicon.ico         # (वैकल्पिक) साइट का आइकन
-```
-
----
-
-## 🔧 कैसे उपयोग करें?
-
-### 1️⃣ **साइट शुरू करें**
-- `index.html` को किसी भी ब्राउज़र में खोलें
-- या localhost पर HTTP सर्वर चलाएं:
-  ```bash
-  python -m http.server 8000
-  # फिर http://localhost:8000 खोलें
-  ```
-
-### 2️⃣ **नई खबर जोड़ें**
-`news-data.js` में जाएं और इस प्रारूप में जोड़ें:
-
-```javascript
-{
-    id: 13,
-    title: "आपकी खबर का शीर्षक",
-    excerpt: "50-100 शब्दों में संक्षिप्त विवरण...",
-    image: "https://your-image-url.jpg",
-    category: "भारत", // or विश्व, टेकनोलॉजी, खेल, व्यवसाय
-    date: "2026-05-22",
-    readTime: "5 मिनट",
-    keywords: ["keyword1", "keyword2", "keyword3"]
-}
+```text
+.
+|- index.html
+|- detail.html
+|- index-home.html
+|- styles.css
+|- script.js
+|- script-detail.js
+|- news-data.js
+|- robots.txt
+|- sitemap.xml
+|- logo.png
+|- logo-192.png
+|- favicon.png
+|- favicon-32.png
+|- apple-touch-icon.png
+`- README.md
 ```
 
-### 3️⃣ **छिपे हुए Keywords (Hidden SEO)**
-खबर के साथ जुड़े keywords `news-data.js` में `keywords` array में जोड़ें। ये:
-- दृश्यमान नहीं होंगे (users को दिखाई नहीं देंगे)
-- Schema.org structured data में शामिल होंगे
-- Internal linking में काम आएंगे
-- Google crawling में मदद करेंगे
+## Run Locally
 
----
+Open `index.html` directly in a browser, or use a small local server:
 
-## 🎨 एनिमेशन कस्टमाइज़ करें
-
-### Image Hover Effects
-`styles.css` में ये एनिमेशन हैं:
-- **Scale Effect**: तस्वीर बड़ी हो जाती है
-- **Overlay Fade**: बैकग्राउंड अंधेरा हो जाता है
-- **Slide Up**: कार्ड ऊपर आता है
-
-### अपना एनिमेशन जोड़ें
-```css
-/* styles.css में जोड़ें */
-@keyframes yourAnimation {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
-}
-
-.article-image {
-    animation: yourAnimation 0.4s ease;
-}
-```
-
----
-
-## 🔍 SEO अनुकूलन
-
-### ✅ पहले से किए गए अनुकूलन:
-
-1. **Meta Tags**
-   - Title, Description, Keywords सभी optimized
-   - Open Graph tags (Facebook, Twitter)
-   - Canonical URL
-
-2. **Semantic HTML**
-   - `<article>`, `<nav>`, `<section>` टैग
-   - Proper heading hierarchy (h1, h2, h3)
-   - Alt text सभी images के लिए
-
-3. **Schema.org Structured Data**
-   - NewsMediaOrganization schema
-   - NewsArticle schema (हर article के लिए)
-   - JSON-LD format में
-
-4. **Performance Optimization**
-   - Image Lazy Loading
-   - Async script loading
-   - Minimal CSS & JS
-
-5. **Mobile Optimization**
-   - Fully responsive design
-   - Touch-friendly buttons
-   - Fast on mobile networks
-
-### 🚀 Google Indexing बढ़ाएं
-
-#### Step 1: sitemap.xml बनाएं
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://yoursite.com/</loc>
-        <lastmod>2026-05-22</lastmod>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://yoursite.com/?category=india</loc>
-        <lastmod>2026-05-22</lastmod>
-        <priority>0.8</priority>
-    </url>
-</urlset>
-```
-
-#### Step 2: robots.txt बनाएं
-```
-User-agent: *
-Allow: /
-Disallow: /admin/
-
-Sitemap: https://yoursite.com/sitemap.xml
-```
-
-#### Step 3: Google Search Console में जोड़ें
-1. https://search.google.com/search-console खोलें
-2. Property जोड़ें
-3. sitemap.xml जमा करें
-
----
-
-## ⚡ Performance Tips
-
-### Image Optimization
-- WebP format में images रखें (छोटे size)
-- Unsplash/Pexels से free images लें
-- Image compression करें (TinyPNG)
-
-### Keyword Strategy
-हर खबर के लिए:
-1. Main keyword (primary focus)
-2. 2-3 Long-tail keywords
-3. Related synonyms
-4. Regional variations (अगर आवश्यक हो)
-
-### Content Best Practices
-- Title में main keyword रखें
-- First 100 words में keyword mention करें
-- Subheadings में keyword variation use करें
-- Internal links जोड़ें
-
----
-
-## 🌐 Deploy करने के लिए
-
-### Option 1: Netlify (Free)
 ```bash
-1. Netlify.com पर जाएं
-2. "New site from Git" click करें
-3. अपनी GitHub repo जोड़ें
-4. Done! ✅
+python -m http.server 8000
 ```
 
-### Option 2: Vercel (Free)
-```bash
-1. Vercel.com पर जाएं
-2. Import project करें
-3. Deploy करें
-```
+Then open `http://localhost:8000/`.
 
-### Option 3: GitHub Pages (Free)
-```bash
-1. GitHub पर repository बनाएं
-2. Files push करें
-3. Settings → Pages → Enable GitHub Pages
-```
+## Content Editing
 
----
+All story data lives in `news-data.js`.
 
-## 📊 SEO Checklist
+Each story object includes:
 
-- [ ] Meta description (160 characters)
-- [ ] Title tag optimized (50-60 characters)
-- [ ] H1 tag सभी pages पर
-- [ ] Image alt text सभी images के लिए
-- [ ] Internal links शामिल
-- [ ] Mobile responsive tested
-- [ ] Page load time < 3 seconds
-- [ ] Sitemap.xml बनाया
-- [ ] robots.txt बनाया
-- [ ] Google Search Console में submitted
-- [ ] Structured data tested (schema.org validator)
-- [ ] Open Graph tags present
+- `id`
+- `title_en`
+- `title_hi`
+- `excerpt_en`
+- `excerpt_hi`
+- `full_content_en`
+- `full_content_hi`
+- `image`
+- `category`
+- `date`
+- `readTime`
+- `is_trending`
+- `keywords`
 
----
+Current supported categories:
 
-## 🐛 Troubleshooting
+- `celebrity`
+- `games`
 
-### Images नहीं दिख रही हैं?
-- URLs check करें (https:// से शुरू करें)
-- CORS errors के लिए ब्राउज़र console देखें
-- Local images के लिए सही path दें
+`is_trending: true` marks the featured homepage story.
 
-### Search console में articles नहीं दिख रहे?
-- Sitemap submit करें फिर से
-- robots.txt check करें
-- Schema.org validator में test करें
+## Brand Assets
 
-### Page slow है?
-- Image size कम करें
-- CSS/JS minify करें
-- Lazy loading enable है verify करें
+Source files kept in the project:
 
----
+- `logo.png`
+- `favicon.png`
 
-## 📧 Support
+Optimized files used by the UI:
 
-- Google Webmaster Guidelines: https://developers.google.com/search/docs
-- Schema.org Validator: https://validator.schema.org/
-- Lighthouse (Performance check): Chrome DevTools में
+- `logo-192.png`
+- `favicon-32.png`
+- `apple-touch-icon.png`
 
----
+If you replace the source assets later, regenerate the optimized copies too so the site stays fast.
 
-## 📝 Notes
+## Ad-Ready Areas
 
-- यह साइट 100% SEO-ready है
-- कोई database की जरूरत नहीं
-- सभी modern browsers support करता है
-- Mobile-first design
+The site already includes reserved ad wrappers so you can add AdSense later without changing the layout structure.
 
-**Happy Blogging! 🎉**
+Homepage slots:
 
----
+- `index.html` sidebar top: `data-ad-slot="sidebar-top"`
+- `index.html` sidebar bottom: `data-ad-slot="sidebar-bottom"`
 
-*Last Updated: May 22, 2026*
+Article page slots:
+
+- `detail.html` sidebar top: `data-ad-slot="article-sidebar-top"`
+- `detail.html` sidebar bottom: `data-ad-slot="article-sidebar-bottom"`
+
+Reserved sizes:
+
+- `300 x 250`
+- `300 x 600`
+
+Important integration rule:
+
+- Keep the outer `.ad-slot` wrapper in place
+- Replace only the inner `.ad-slot-shell` block with your approved AdSense code
+- Do not place ad code so close to navigation or buttons that it can cause accidental clicks
+- Re-check mobile spacing after adding live ads
+
+## SEO Notes
+
+Files that should stay in the project root:
+
+- `robots.txt`
+- `sitemap.xml`
+
+These are meant for crawlers and deployment, not for the frontend UI.
+
+Homepage SEO support:
+
+- Canonical URL
+- Dynamic title and description updates
+- Open Graph tags
+- Twitter tags
+- CollectionPage and ItemList structured data
+
+Article SEO support:
+
+- Canonical URL
+- NewsArticle structured data
+- Breadcrumb structured data
+- Article-specific meta updates
+
+## Deployment
+
+This project works well on:
+
+- GitHub Pages
+- Netlify
+- Vercel
+- Any static hosting provider
+
+Before production launch:
+
+1. Update `SITE_CONFIG.url` in `news-data.js` if your final domain changes.
+2. Update `robots.txt` and `sitemap.xml` if the domain changes.
+3. Verify logo, favicon, and social preview images.
+4. Test homepage and article pages on mobile and desktop.
+5. If adding AdSense, test ad spacing before applying for full traffic.
+
+## Recommended Maintenance
+
+- Keep article ids unique
+- Keep dates in `YYYY-MM-DD` format
+- Use compressed images whenever possible
+- Verify that featured content still has `is_trending: true`
+- Avoid deleting `robots.txt`, `sitemap.xml`, or optimized logo/favicon files
+
+## Repo Hygiene
+
+A `.gitignore` file is included for:
+
+- OS junk files
+- editor folders
+- logs
+- local env files
+- `node_modules`
+
+This helps keep the repository clean over time.
